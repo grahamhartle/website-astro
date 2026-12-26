@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props { entry: CollectionEntry<'blog'>; }
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const formatDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<BaseLayout title={`${entry.data.title} — Field Notes`} description={entry.data.description}>
+  <main class="container post">
+    <h1>{entry.data.title}</h1>
+    <p class="post-date"><time datetime={entry.data.date.toISOString().slice(0, 10)}>{formatDate(entry.data.date)}</time></p>
+    <img class="hero-img" src={entry.data.image} alt={entry.data.imageAlt}>
+    <Content />
+    <p><a href="/blog">← Back to Blog</a></p>
+  </main>
+</BaseLayout>

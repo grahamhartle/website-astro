@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const photos = [
+  { src: '/images/placeholder-1.svg', alt: 'Placeholder photo 1, morning trailhead', caption: 'Morning over the trailhead — placeholder caption.' },
+  { src: '/images/placeholder-2.svg', alt: 'Placeholder photo 2, golden hour ridge', caption: 'Golden hour on the ridge — placeholder caption.' },
+  { src: '/images/placeholder-3.svg', alt: 'Placeholder photo 3, still water at dawn', caption: 'Still water at dawn — placeholder caption.' },
+  { src: '/images/placeholder-4.svg', alt: 'Placeholder photo 4, open field at midday', caption: 'Open field at midday — placeholder caption.' },
+  { src: '/images/placeholder-5.svg', alt: 'Placeholder photo 5, green hillside', caption: 'Green hillside after rain — placeholder caption.' },
+  { src: '/images/placeholder-6.svg', alt: 'Placeholder photo 6, evening sky', caption: 'Last light, evening sky — placeholder caption.' },
+  { src: '/images/placeholder-7.svg', alt: 'Placeholder photo 7, blue water', caption: 'Blue water, clear day — placeholder caption.' },
+  { src: '/images/placeholder-8.svg', alt: 'Placeholder photo 8', caption: '' },
+];
+---
+<BaseLayout
+  title="Gallery — Field Notes"
+  description="The Field Notes gallery — photos from recent walks. Click a photo to enlarge it."
+>
+  <main class="container">
+    <h1>Gallery</h1>
+    <p class="section-intro">Photos from recent walks. Select any photo to view it larger; use the arrow keys to move between photos and Esc to close.</p>
+
+    <div class="gallery-grid">
+      {photos.map((photo) => (
+        <button class="gallery-item" type="button" data-full={photo.src} data-caption={photo.caption}>
+          <img src={photo.src} alt={photo.alt}>
+        </button>
+      ))}
+    </div>
+
+    <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button id="lightbox-close" class="lightbox-btn lightbox-close" type="button" aria-label="Close photo viewer">×</button>
+      <button id="lightbox-prev" class="lightbox-btn lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+      <figure>
+        <img id="lightbox-img" src="" alt="">
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+      <button id="lightbox-next" class="lightbox-btn lightbox-next" type="button" aria-label="Next photo">›</button>
+    </div>
+  </main>
+</BaseLayout>

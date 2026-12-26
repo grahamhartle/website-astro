@@ -1,0 +1,14 @@
+{
+  "name": "field-notes-astro",
+  "version": "1.0.0",
+  "description": "Field Notes — a blog with a gallery, built with Astro.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  }
+}

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+const formatDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<BaseLayout
+  title="Field Notes — Blog & Gallery"
+  description="Field Notes — a blog with a gallery. Notes on walks, places, and light."
+>
+  <main>
+    <section class="hero container">
+      <h1>Notes on walks, places, and light</h1>
+      <p>Field Notes is a small blog about getting outside with a camera — short posts from weekend walks, and a gallery of the photos worth keeping.</p>
+      <div class="btn-row">
+        <a class="btn" href="/blog">Read the blog</a>
+        <a class="btn btn-secondary" href="/gallery">See the gallery</a>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="latest-heading">
+      <h2 id="latest-heading">Latest posts</h2>
+      <div class="card-grid">
+        {posts.map((post) => (
+          <article class="post-card">
+            <img src={post.data.image} alt={post.data.imageAlt}>
+            <div class="post-card-body">
+              <h3><a href={`/posts/${post.id}`}>{post.data.title}</a></h3>
+              <p class="post-date"><time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time></p>
+              <p>{post.data.description}</p>
+              <a href={`/posts/${post.id}`}>Read more →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="featured-heading">
+      <h2 id="featured-heading">Featured photos</h2>
+      <div class="strip-grid">
+        <a href="/gallery"><img src="/images/placeholder-4.svg" alt="Placeholder photo, open field at midday"></a>
+        <a href="/gallery"><img src="/images/placeholder-5.svg" alt="Placeholder photo, green hillside"></a>
+        <a href="/gallery"><img src="/images/placeholder-6.svg" alt="Placeholder photo, evening sky"></a>
+        <a href="/gallery"><img src="/images/placeholder-7.svg" alt="Placeholder photo, blue water"></a>
+      </div>
+      <p><a href="/gallery">Browse the full gallery →</a></p>
+    </section>
+  </main>
+</BaseLayout>

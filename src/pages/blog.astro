@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const formatDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<BaseLayout
+  title="Blog — Field Notes"
+  description="The Field Notes blog — posts about walks, places, and photography."
+>
+  <main class="container section">
+    <h1>Blog</h1>
+    <p class="section-intro">Short posts from recent walks. Newest first — each one opens into its own page. New posts are just Markdown files in <code>src/content/blog/</code>.</p>
+    <div class="card-grid">
+      {posts.map((post) => (
+        <article class="post-card">
+          <img src={post.data.image} alt={post.data.imageAlt}>
+          <div class="post-card-body">
+            <h3><a href={`/posts/${post.id}`}>{post.data.title}</a></h3>
+            <p class="post-date"><time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time></p>
+            <p>{post.data.description}</p>
+            <a href={`/posts/${post.id}`}>Read more →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </main>
+</BaseLayout>
