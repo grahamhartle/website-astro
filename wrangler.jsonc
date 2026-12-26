@@ -1,7 +1,7 @@
 {
   "name": "website-astro",
   "compatibility_date": "2026-12-17",
-  "main": "content.config.ts",
+  "main": "./src/content.config.ts",
   "assets": {
     "directory": "./dist"
   }
